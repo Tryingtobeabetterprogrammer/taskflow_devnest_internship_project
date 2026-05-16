@@ -1,0 +1,56 @@
+.glowing-divider-container {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.glowing-line {
+  position: absolute;
+  width: 90%;
+  height: 2px;
+  background: #a78bfa;
+  box-shadow: 
+    0 0 10px #8b5cf6,
+    0 0 20px #8b5cf6,
+    0 0 40px #8b5cf6;
+  border-radius: 50%;
+  animation: flicker 0.15s infinite alternate;
+}
+
+.glowing-aura {
+  position: absolute;
+  width: 100%;
+  height: 60px;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.8; transform: scaleY(1); }
+  100% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* Optional: Adding more "plasma" detail with pseudo-elements */
+.glowing-line::before, .glowing-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  box-shadow: inherit;
+  filter: blur(4px);
+  animation: jitter 0.2s infinite;
+}
+
+@keyframes jitter {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(1px) scaleX(1.01); }
+  100% { transform: translateY(-1px) scaleX(0.99); }
+}
